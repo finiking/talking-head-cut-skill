@@ -1,30 +1,25 @@
-# talking-head-cut-director
+# AI Editing Room Director Skills
 
-把满是口误停顿的真人或数字人口播原素材，按顶流知识博主节奏一键整理成可交给 **Renoise Cutting Room**（电脑 / 网页 / 手机 App / MCP 通用）的精剪指令、去口误规则与 `480P → 1080P` 省积分补拍工作流。
+Open-source Agent Skills by **Fini (`@FiniYang`)** for turning raw smartphone footage into publish-ready 1080P videos inside an AI editing room (tested end-to-end with **Renoise Cutting Room**).
 
-## 快速安装
+## Included Skills
 
-### 方式 1：一行安装（Claude Code / Codex / Antigravity / OpenClaw 通用）
+| Skill | Use Case | Target Output |
+| :--- | :--- | :--- |
+| [`skills/viral-ad-clone-director/SKILL.md`](skills/viral-ad-clone-director/SKILL.md) | **Messy desk/phone product clips → 1080P commercial ad** (Before/After split screen, dual-side packaging reference lock, in-room 1080P shot fill-in, 129 BPM beat sync, mobile export) | `23.5s` `16:9` `1080P` H.264 |
+| [`skills/talking-head-cut-director/SKILL.md`](skills/talking-head-cut-director/SKILL.md) | Talking-head & avatar rough-cut tightening, silence trimming, B-roll rhythm, subtitle safe-zone QA | `30–60s` `9:16` `1080P` H.264 |
+
+## Quick Start
+
+1. Clone this repository or copy the skill folder you need into your local agent skills directory (`~/.gemini/config/skills/` or `~/.codex/skills/`):
 
 ```bash
-npx skills add finiking/talking-head-cut-skill --skill talking-head-cut-director
+git clone https://github.com/finiking/talking-head-cut-skill.git
+cp -r talking-head-cut-skill/skills/viral-ad-clone-director ~/.codex/skills/
 ```
 
-### 方式 2：接入 Renoise MCP 后直接联动 AI 剪辑室
-
-```bash
-claude mcp add --scope user --transport http renoise https://renoise.tv/api/public/mcp
-```
-
-## 怎么用
-
-装好后直接跟你的 Agent 说一句：
-
-> 「用 talking-head-cut-director 帮我把这段口播原素材按知识拆解流剪成 45 秒成片，自动去口误、补 1 段 B-roll、做好前后对比。」
-
-## 包含内容
-
-- `SKILL.md`：4 步口播精剪导演工作流（去口误规则 + 4 套顶流口播模板 + 480P 试抽再 1080P 超分省积分策略 + 可直接复制的 Cutting Room 一句话精剪指令 + 发前 5 条防翻车自检）
+2. Shoot 2 short raw smartphone clips (5–8s each) of your product in real everyday clutter + a clean 180-degree rotation.
+3. Follow `skills/viral-ad-clone-director/SKILL.md` to crop dual-side product references, generate 2 fill-in 1080P hero/macro shots, and run the 6-segment Cutting Room directive.
 
 ## License
 
